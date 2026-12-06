@@ -503,7 +503,7 @@ export const PublicMenuPage: React.FC = () => {
                 : {}
             }
           >
-            Under {currencySymbol}50 🏷️
+            Under {currencySymbol}50
           </button>
         </div>
 
