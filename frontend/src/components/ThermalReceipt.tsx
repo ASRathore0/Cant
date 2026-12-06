@@ -132,6 +132,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
 
   const canteen = order.canteen;
   const isKot = mode === 'kot';
+  const currencySymbol = canteen?.currency_symbol || '₹';
 
   // Dynamic UPI Payment QR
   const upiPhone = canteen?.phone ? canteen.phone.replace(/[^0-9]/g, '').slice(-10) : '';
@@ -164,10 +165,10 @@ ${order.table_number ? `🪑 Table: ${order.table_number}` : `🛍️ Type: ${or
 ${order.customer_name ? `👤 Customer: ${order.customer_name}` : ''}
 ────────────────────
 *ORDER ITEMS:*
-${order.items.map(it => `• ${it.quantity}x ${it.item_name}${it.variant ? ` (${it.variant})` : ''} - ₹${Number(it.total_price).toFixed(2)}`).join('\n')}
+${order.items.map(it => `• ${it.quantity}x ${it.item_name}${it.variant ? ` (${it.variant})` : ''} - ${currencySymbol}${Number(it.total_price).toFixed(2)}`).join('\n')}
 ────────────────────
-Subtotal: ₹${Number(order.subtotal).toFixed(2)}
-${Number(order.discount) > 0 ? `Discount: -₹${Number(order.discount).toFixed(2)}\n` : ''}${Number(order.tax) > 0 ? `Tax: ₹${Number(order.tax).toFixed(2)}\n` : ''}*TOTAL PAID*: *₹${Number(order.total_amount).toFixed(2)}*
+Subtotal: ${currencySymbol}${Number(order.subtotal).toFixed(2)}
+${Number(order.discount) > 0 ? `Discount: -${currencySymbol}${Number(order.discount).toFixed(2)}\n` : ''}${Number(order.tax) > 0 ? `Tax: ${currencySymbol}${Number(order.tax).toFixed(2)}\n` : ''}*TOTAL PAID*: *${currencySymbol}${Number(order.total_amount).toFixed(2)}*
 Payment: ${order.payment_method?.toUpperCase()} (${order.payment_status?.toUpperCase()})
 ${canteen?.digital_ebill_enabled !== false ? `\n🌐 *Digital E-Bill Link*:\n${ebillUrl}` : ''}
 ━━━━━━━━━━━━━━━━━━━━
@@ -365,8 +366,8 @@ ${canteen?.digital_ebill_enabled !== false ? `\n🌐 *Digital E-Bill Link*:\n${e
                         {it.variant && <span className="block text-xs font-normal">({it.variant})</span>}
                       </td>
                       <td className="py-05 text-center font-bold">{it.quantity}</td>
-                      <td className="py-05 text-right">₹{Number(it.unit_price).toFixed(2)}</td>
-                      <td className="py-05 text-right font-bold">₹{Number(it.total_price).toFixed(2)}</td>
+                      <td className="py-05 text-right">{currencySymbol}{Number(it.unit_price).toFixed(2)}</td>
+                      <td className="py-05 text-right font-bold">{currencySymbol}{Number(it.total_price).toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -380,23 +381,23 @@ ${canteen?.digital_ebill_enabled !== false ? `\n🌐 *Digital E-Bill Link*:\n${e
                 </div>
                 <div className="flex justify-between mt-05">
                   <span>Subtotal:</span>
-                  <span>₹{Number(order.subtotal).toFixed(2)}</span>
+                  <span>{currencySymbol}{Number(order.subtotal).toFixed(2)}</span>
                 </div>
                 {Number(order.discount) > 0 && (
                   <div className="flex justify-between mt-05">
                     <span>Discount:</span>
-                    <span>- ₹{Number(order.discount).toFixed(2)}</span>
+                    <span>- {currencySymbol}{Number(order.discount).toFixed(2)}</span>
                   </div>
                 )}
                 {Number(order.tax) > 0 && (
                   <div className="flex justify-between mt-05">
                     <span>Tax / GST:</span>
-                    <span>+ ₹{Number(order.tax).toFixed(2)}</span>
+                    <span>+ {currencySymbol}{Number(order.tax).toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t-2 border-b-2 py-1 my-1 text-sm font-black">
                   <span>GRAND TOTAL:</span>
-                  <span>₹{Number(order.total_amount).toFixed(2)}</span>
+                  <span>{currencySymbol}{Number(order.total_amount).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Payment Mode:</span>

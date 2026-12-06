@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ChaiTadkaSeeder::class,
             KrishnaDhabaSeeder::class,
             ThreeBeansSeeder::class,
+            OneLifeCafeSeeder::class,
         ]);
     }
 }

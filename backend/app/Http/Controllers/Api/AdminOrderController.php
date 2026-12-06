@@ -20,7 +20,7 @@ class AdminOrderController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $query = Order::with(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark'])
+        $query = Order::with(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark,currency_symbol'])
             ->latest();
 
         // Scope to user's canteen if not super admin

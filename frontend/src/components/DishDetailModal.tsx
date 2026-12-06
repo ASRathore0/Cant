@@ -17,6 +17,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ item, onClose,
   const secondaryColor = settings?.secondary_color || '#075C35';
   const accentColor = settings?.accent_color || '#E8C928';
   const bgColor = settings?.bg_color || '#FAF8F1';
+  const currencySymbol = settings?.currency_symbol || '₹';
   const restaurantName = settings?.restaurant_name || 'Front Counter';
 
   const cleanWhatsapp = whatsapp.replace(/[^0-9]/g, '');
@@ -61,19 +62,21 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ item, onClose,
           )}
 
           {/* Pure Veg Badge Overlay */}
-          <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
-            <div className="bg-white/95 backdrop-blur-sm p-1 rounded-md shadow-sm border border-stone-200">
-              <div className="w-4 h-4 border-[1.5px] border-[#15803d] rounded-[3px] flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-[#15803d]" />
+          {settings?.dietary_type !== 'veg_nonveg' && (
+            <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+              <div className="bg-white/95 backdrop-blur-sm p-1 rounded-md shadow-sm border border-stone-200">
+                <div className="w-4 h-4 border-[1.5px] border-[#15803d] rounded-[3px] flex items-center justify-center">
+                  <div className="w-2 h-2 rounded-full bg-[#15803d]" />
+                </div>
               </div>
+              <span
+                className="text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm"
+                style={{ backgroundColor: primaryColor }}
+              >
+                {settings?.pure_veg_label || '100% Pure Veg'}
+              </span>
             </div>
-            <span
-              className="text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm"
-              style={{ backgroundColor: primaryColor }}
-            >
-              100% Pure Veg
-            </span>
-          </div>
+          )}
 
           {/* Unavailable Banner */}
           {!isAvailable && (
@@ -176,7 +179,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ item, onClose,
                   className="py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-xs flex justify-between items-center hover:bg-emerald-100 transition-colors cursor-pointer"
                 >
                   <span>Half Plate</span>
-                  <span>₹{item.price}</span>
+                  <span>{currencySymbol}{item.price}</span>
                 </button>
                 <button
                   type="button"
@@ -187,7 +190,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ item, onClose,
                   className="py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-xs flex justify-between items-center hover:bg-emerald-100 transition-colors cursor-pointer"
                 >
                   <span>Full Plate</span>
-                  <span>₹{item.price_max}</span>
+                  <span>{currencySymbol}{item.price_max}</span>
                 </button>
               </div>
             </div>
@@ -205,7 +208,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ item, onClose,
                 className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 px-4 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
                 style={{ backgroundColor: primaryColor }}
               >
-                <span>+ Add to Order Cart (₹{item.price})</span>
+                <span>+ Add to Order Cart ({currencySymbol}{item.price})</span>
               </button>
             )}
 

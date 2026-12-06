@@ -244,6 +244,7 @@ export const AdminPosPage: React.FC = () => {
   };
 
   const isBillingActive = user?.role === 'super_admin' || (user?.canteen as any)?.billing_enabled !== false;
+  const currencySymbol = (user?.canteen as any)?.currency_symbol || '₹';
 
   if (!isBillingActive) {
     return (
@@ -289,7 +290,7 @@ export const AdminPosPage: React.FC = () => {
         <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
           <div className="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-xs">
             <span className="text-stone-500">Today's Sales: </span>
-            <strong className="text-emerald-700 font-bold">₹{stats.today_sales.toFixed(2)}</strong>
+            <strong className="text-emerald-700 font-bold">{currencySymbol}{stats.today_sales.toFixed(2)}</strong>
           </div>
 
           <button
@@ -492,7 +493,7 @@ export const AdminPosPage: React.FC = () => {
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-stone-900 truncate">{item.name}</p>
                     <span className="text-[10px] text-stone-500">
-                      {item.variant ? `(${item.variant}) ` : ''}₹{item.unit_price} each
+                      {item.variant ? `(${item.variant}) ` : ''}{currencySymbol}{item.unit_price} each
                     </span>
                   </div>
 
@@ -514,7 +515,7 @@ export const AdminPosPage: React.FC = () => {
                   </div>
 
                   <span className="font-black text-stone-900 shrink-0 w-14 text-right">
-                    ₹{(item.unit_price * item.quantity).toFixed(2)}
+                    {currencySymbol}{(item.unit_price * item.quantity).toFixed(2)}
                   </span>
 
                   <button
@@ -532,11 +533,11 @@ export const AdminPosPage: React.FC = () => {
           <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-1.5 text-xs">
             <div className="flex justify-between text-stone-600">
               <span>Items Total ({cartItems.reduce((acc, it) => acc + it.quantity, 0)}):</span>
-              <span className="font-bold">₹{subtotal.toFixed(2)}</span>
+              <span className="font-bold">{currencySymbol}{subtotal.toFixed(2)}</span>
             </div>
 
             <div className="flex items-center justify-between text-stone-600">
-              <span>Discount (₹):</span>
+              <span>Discount ({currencySymbol.trim()}):</span>
               <input
                 type="number"
                 min="0"
@@ -549,7 +550,7 @@ export const AdminPosPage: React.FC = () => {
 
             <div className="border-t border-stone-200 pt-1.5 flex justify-between items-baseline font-black text-sm text-stone-900">
               <span>TOTAL PAYABLE:</span>
-              <span className="text-base text-amber-900">₹{grandTotal.toFixed(2)}</span>
+              <span className="text-base text-amber-900">{currencySymbol}{grandTotal.toFixed(2)}</span>
             </div>
           </div>
 
@@ -622,7 +623,7 @@ export const AdminPosPage: React.FC = () => {
                 className="p-3.5 rounded-2xl border-2 border-stone-200 hover:border-amber-500 bg-stone-50 hover:bg-amber-50/50 text-left transition-colors cursor-pointer"
               >
                 <span className="block text-xs font-bold text-stone-600">Half Plate</span>
-                <span className="block text-base font-black text-amber-900 mt-1">₹{variantModalItem.price}</span>
+                <span className="block text-base font-black text-amber-900 mt-1">{currencySymbol}{variantModalItem.price}</span>
               </button>
 
               <button
@@ -631,7 +632,7 @@ export const AdminPosPage: React.FC = () => {
                 className="p-3.5 rounded-2xl border-2 border-stone-200 hover:border-amber-500 bg-stone-50 hover:bg-amber-50/50 text-left transition-colors cursor-pointer"
               >
                 <span className="block text-xs font-bold text-stone-600">Full Plate</span>
-                <span className="block text-base font-black text-amber-900 mt-1">₹{variantModalItem.price_max}</span>
+                <span className="block text-base font-black text-amber-900 mt-1">{currencySymbol}{variantModalItem.price_max}</span>
               </button>
             </div>
           </div>
@@ -692,14 +693,14 @@ export const AdminPosPage: React.FC = () => {
                       {ord.items?.map((it, i) => (
                         <div key={i} className="flex justify-between">
                           <span>{it.item_name} {it.variant ? `(${it.variant})` : ''} x {it.quantity}</span>
-                          <span className="font-semibold">{it.formatted_total_price || `₹${it.total_price}`}</span>
+                          <span className="font-semibold">{it.formatted_total_price || `${currencySymbol}${it.total_price}`}</span>
                         </div>
                       ))}
                     </div>
 
                     <div className="border-t border-stone-200 pt-2 flex items-center justify-between">
                       <span className="font-extrabold text-sm text-stone-900">
-                        {ord.formatted_total || `₹${ord.total_amount}`}
+                        {ord.formatted_total || `${currencySymbol}${ord.total_amount}`}
                       </span>
 
                       <div className="flex items-center gap-1.5">

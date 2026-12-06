@@ -18,7 +18,7 @@ class AdminMenuItemController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = MenuItem::with('category');
+        $query = MenuItem::with(['category', 'canteen:id,currency_symbol']);
 
         // Search by name or description
         if ($search = $request->input('search')) {

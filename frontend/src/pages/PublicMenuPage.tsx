@@ -320,6 +320,7 @@ export const PublicMenuPage: React.FC = () => {
   const secondaryColor = settings?.secondary_color || '#07402A';
   const accentColor = settings?.accent_color || '#E8C928';
   const bgColor = settings?.bg_color || '#FAF8F1';
+  const currencySymbol = settings?.currency_symbol || '₹';
 
   // Show clean, branded loading skeleton during first cold load
   if (isLoading && !settings) {
@@ -502,7 +503,7 @@ export const PublicMenuPage: React.FC = () => {
                 : {}
             }
           >
-            Under ₹50 🏷️
+            Under {currencySymbol}50 🏷️
           </button>
         </div>
 
@@ -855,7 +856,7 @@ export const PublicMenuPage: React.FC = () => {
               >
                 <span className="block text-xs font-bold text-stone-600">Half Plate</span>
                 <span className="block text-base font-black mt-1" style={{ color: secondaryColor }}>
-                  ₹{portionPickerItem.price}
+                  {currencySymbol}{portionPickerItem.price}
                 </span>
               </button>
 
@@ -866,7 +867,7 @@ export const PublicMenuPage: React.FC = () => {
               >
                 <span className="block text-xs font-bold text-stone-600">Full Plate</span>
                 <span className="block text-base font-black mt-1" style={{ color: secondaryColor }}>
-                  ₹{portionPickerItem.price_max}
+                  {currencySymbol}{portionPickerItem.price_max}
                 </span>
               </button>
             </div>
@@ -895,7 +896,7 @@ export const PublicMenuPage: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 </p>
                 <p className="text-[11px] text-stone-200 font-medium">
-                  Total: ₹{cartItems.reduce((acc, it) => acc + it.unit_price * it.quantity, 0).toFixed(2)}
+                  Total: {currencySymbol}{cartItems.reduce((acc, it) => acc + it.unit_price * it.quantity, 0).toFixed(2)}
                 </p>
               </div>
             </div>
@@ -924,6 +925,7 @@ export const PublicMenuPage: React.FC = () => {
         canteenId={settings?.canteen_id}
         canteenSlug={canteenParam || undefined}
         restaurantName={settings?.restaurant_name || 'Restaurant'}
+        currencySymbol={currencySymbol}
         primaryColor={primaryColor}
         secondaryColor={secondaryColor}
         accentColor={accentColor}

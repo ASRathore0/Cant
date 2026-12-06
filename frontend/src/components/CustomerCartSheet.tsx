@@ -13,6 +13,7 @@ interface CustomerCartSheetProps {
   canteenId?: number;
   canteenSlug?: string;
   restaurantName?: string;
+  currencySymbol?: string;
   primaryColor?: string;
   secondaryColor?: string;
   accentColor?: string;
@@ -28,6 +29,7 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
   canteenId,
   canteenSlug,
   restaurantName = 'Restaurant',
+  currencySymbol = '₹',
   primaryColor = '#062D1F',
   secondaryColor = '#075C35',
   accentColor = '#E8C928',
@@ -152,13 +154,13 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
                   {placedOrder.items?.map((it, idx) => (
                     <div key={idx} className="flex justify-between">
                       <span>{it.item_name} {it.variant ? `(${it.variant})` : ''} x {it.quantity}</span>
-                      <span className="font-semibold">{it.formatted_total_price || `₹${it.total_price}`}</span>
+                      <span className="font-semibold">{it.formatted_total_price || `${currencySymbol}${it.total_price}`}</span>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-stone-200 pt-2 flex justify-between font-extrabold text-sm text-stone-900">
                   <span>Grand Total:</span>
-                  <span style={{ color: secondaryColor }}>{placedOrder.formatted_total || `₹${placedOrder.total_amount}`}</span>
+                  <span style={{ color: secondaryColor }}>{placedOrder.formatted_total || `${currencySymbol}${placedOrder.total_amount}`}</span>
                 </div>
               </div>
 
@@ -255,7 +257,7 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
                           </span>
                         )}
                         <span className="text-xs font-bold text-stone-600">
-                          ₹{item.unit_price}
+                          {currencySymbol}{item.unit_price}
                         </span>
                       </div>
                     </div>
@@ -340,7 +342,7 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
               <div className="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 space-y-1.5 text-xs">
                 <div className="flex justify-between text-stone-600">
                   <span>Subtotal ({cartItems.reduce((acc, it) => acc + it.quantity, 0)} items):</span>
-                  <span className="font-bold">₹{subtotal.toFixed(2)}</span>
+                  <span className="font-bold">{currencySymbol}{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
                   <span>Taxes & Packaging:</span>
@@ -348,7 +350,7 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
                 </div>
                 <div className="border-t border-stone-200 pt-2 flex justify-between text-sm font-extrabold text-stone-900">
                   <span>To Pay:</span>
-                  <span style={{ color: secondaryColor }}>₹{subtotal.toFixed(2)}</span>
+                  <span style={{ color: secondaryColor }}>{currencySymbol}{subtotal.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -368,7 +370,7 @@ export const CustomerCartSheet: React.FC<CustomerCartSheetProps> = ({
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" style={{ color: accentColor }} />
-                    Place Order (₹{subtotal.toFixed(2)})
+                    Place Order ({currencySymbol}{subtotal.toFixed(2)})
                   </>
                 )}
               </button>

@@ -123,7 +123,7 @@ class PublicOrderController extends Controller
             }
             OrderItem::insert($itemsData);
 
-            $order->load(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark']);
+            $order->load(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark,currency_symbol']);
 
             return response()->json([
                 'success' => true,
@@ -138,7 +138,7 @@ class PublicOrderController extends Controller
      */
     public function show(string $orderNumber): JsonResponse
     {
-        $order = Order::with(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark,tagline,pure_veg_label,primary_color,secondary_color,accent_color,digital_ebill_enabled,whatsapp_billing_enabled'])
+        $order = Order::with(['items', 'canteen:id,name,slug,phone,whatsapp,logo_url,address,location_landmark,tagline,pure_veg_label,primary_color,secondary_color,accent_color,currency_symbol,digital_ebill_enabled,whatsapp_billing_enabled'])
             ->where('order_number', $orderNumber)
             ->first();
 

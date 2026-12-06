@@ -19,6 +19,7 @@ on:
         type: choice
         options:
           - 'DatabaseSeeder'
+          - 'OneLifeCafeSeeder'
           - 'ThreeBeansSeeder'
           - 'KrishnaDhabaSeeder'
           - 'ChaiTadkaSeeder'

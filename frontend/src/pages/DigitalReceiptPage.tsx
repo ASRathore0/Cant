@@ -51,7 +51,8 @@ export const DigitalReceiptPage: React.FC = () => {
     if (!order) return;
     const currentUrl = window.location.href;
     const canteenName = order.canteen?.name || 'Restaurant';
-    const text = `🧾 *Digital Receipt from ${canteenName}*\nOrder #${order.order_number} | Token: *${order.token_number || 'N/A'}*\nTotal Amount: *₹${Number(order.total_amount).toFixed(2)}*\n\nView online receipt:\n${currentUrl}`;
+    const curr = order.canteen?.currency_symbol || '₹';
+    const text = `🧾 *Digital Receipt from ${canteenName}*\nOrder #${order.order_number} | Token: *${order.token_number || 'N/A'}*\nTotal Amount: *${curr}${Number(order.total_amount).toFixed(2)}*\n\nView online receipt:\n${currentUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -116,6 +117,7 @@ export const DigitalReceiptPage: React.FC = () => {
     );
   }
 
+  const currencySymbol = canteen?.currency_symbol || '₹';
   const subtotal = Number(order.subtotal || 0);
   const discount = Number(order.discount || 0);
   const tax = Number(order.tax || 0);
@@ -265,8 +267,8 @@ export const DigitalReceiptPage: React.FC = () => {
                   )}
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-bold text-stone-900 font-mono">₹{Number(item.total_price).toFixed(2)}</div>
-                  <div className="text-[10px] text-stone-600">@ ₹{Number(item.unit_price).toFixed(2)}</div>
+                  <div className="font-bold text-stone-900 font-mono">{currencySymbol}{Number(item.total_price).toFixed(2)}</div>
+                  <div className="text-[10px] text-stone-600">@ {currencySymbol}{Number(item.unit_price).toFixed(2)}</div>
                 </div>
               </div>
             ))}
@@ -276,26 +278,26 @@ export const DigitalReceiptPage: React.FC = () => {
           <div className="mt-4 pt-3 border-t-2 border-dashed border-stone-200 space-y-1.5 text-xs">
             <div className="flex justify-between text-stone-600">
               <span>Subtotal</span>
-              <span className="font-mono font-medium">₹{subtotal.toFixed(2)}</span>
+              <span className="font-mono font-medium">{currencySymbol}{subtotal.toFixed(2)}</span>
             </div>
 
             {discount > 0 && (
               <div className="flex justify-between text-emerald-600">
                 <span>Discount / Offer</span>
-                <span className="font-mono font-medium">-₹{discount.toFixed(2)}</span>
+                <span className="font-mono font-medium">-{currencySymbol}{discount.toFixed(2)}</span>
               </div>
             )}
 
             {tax > 0 && (
               <div className="flex justify-between text-stone-600">
                 <span>Taxes & GST</span>
-                <span className="font-mono font-medium">+₹{tax.toFixed(2)}</span>
+                <span className="font-mono font-medium">+{currencySymbol}{tax.toFixed(2)}</span>
               </div>
             )}
 
             <div className="pt-2 border-t border-stone-200 flex justify-between items-baseline">
               <span className="text-sm font-black text-stone-900 uppercase">Total Amount</span>
-              <span className="text-xl font-black text-emerald-700 font-mono">₹{totalAmount.toFixed(2)}</span>
+              <span className="text-xl font-black text-emerald-700 font-mono">{currencySymbol}{totalAmount.toFixed(2)}</span>
             </div>
           </div>
 

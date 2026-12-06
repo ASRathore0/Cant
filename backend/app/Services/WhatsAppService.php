@@ -15,6 +15,7 @@ class WhatsAppService
     {
         $canteen = $order->canteen;
         $canteenName = $canteen ? $canteen->name : 'Restaurant';
+        $curr = $canteen?->currency_symbol ?? '₹';
         
         $lines = [];
         $lines[] = "🧾 *BILL RECEIPT* - *{$canteenName}*";
@@ -43,24 +44,24 @@ class WhatsAppService
             $portionText = !empty($variant) ? " ({$variant})" : '';
             $price = $item->total_price ?? $item->subtotal ?? ($item->unit_price * $item->quantity);
             $subtotalFormatted = number_format((float) $price, 2);
-            $lines[] = "• {$item->quantity}x {$item->item_name}{$portionText} - ₹{$subtotalFormatted}";
+            $lines[] = "• {$item->quantity}x {$item->item_name}{$portionText} - {$curr}{$subtotalFormatted}";
         }
         
         $lines[] = "────────────────────";
-        $lines[] = "Subtotal: ₹" . number_format((float) $order->subtotal, 2);
+        $lines[] = "Subtotal: {$curr}" . number_format((float) $order->subtotal, 2);
         
         $discount = (float) ($order->discount ?? $order->discount_amount ?? 0);
         $tax = (float) ($order->tax ?? $order->tax_amount ?? 0);
         $finalTotal = (float) ($order->total_amount ?? $order->final_total ?? $order->subtotal);
 
         if ($discount > 0) {
-            $lines[] = "Discount: -₹" . number_format($discount, 2);
+            $lines[] = "Discount: -{$curr}" . number_format($discount, 2);
         }
         if ($tax > 0) {
-            $lines[] = "Tax / GST: ₹" . number_format($tax, 2);
+            $lines[] = "Tax / GST: {$curr}" . number_format($tax, 2);
         }
         
-        $lines[] = "*TOTAL PAID*: *₹" . number_format($finalTotal, 2) . "*";
+        $lines[] = "*TOTAL PAID*: *{$curr}" . number_format($finalTotal, 2) . "*";
         $lines[] = "Payment Mode: " . strtoupper($order->payment_method ?? 'CASH') . " (" . strtoupper($order->payment_status ?? 'PAID') . ")";
         
         // Include digital e-bill URL if available or enabled

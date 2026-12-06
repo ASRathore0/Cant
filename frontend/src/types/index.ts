@@ -48,6 +48,7 @@ export interface Canteen {
   accent_color: string;
   bg_color: string;
   theme_preset: string;
+  currency_symbol?: string;
   dietary_type: 'pure_veg' | 'veg_nonveg' | 'jain_available' | 'custom';
   pure_veg_label: string;
   address: string | null;
@@ -92,6 +93,7 @@ export interface RestaurantSettings {
   accent_color?: string;
   bg_color?: string;
   theme_preset?: string;
+  currency_symbol?: string;
   favicon_url?: string;
   full_favicon_url?: string;
   address: string;

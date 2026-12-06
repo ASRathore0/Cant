@@ -68,16 +68,20 @@ class MenuItem extends Model
             return 'MRP';
         }
 
+        $curr = $this->relationLoaded('canteen')
+            ? ($this->canteen?->currency_symbol ?? '₹')
+            : ($this->canteen_id ? (Canteen::where('id', $this->canteen_id)->value('currency_symbol') ?? '₹') : '₹');
+
         $price = (float) ($this->price ?? 0);
 
         if ($this->price_type === 'range') {
             $min = (int) $price == $price ? number_format($price, 0) : number_format($price, 2);
             $max = $this->price_max !== null ? ((int) $this->price_max == $this->price_max ? number_format((float) $this->price_max, 0) : number_format((float) $this->price_max, 2)) : '';
-            return '₹' . $min . ($max ? ' - ₹' . $max : '');
+            return $curr . $min . ($max ? ' - ' . $curr . $max : '');
         }
 
         $formatted = (int) $price == $price ? number_format($price, 0) : number_format($price, 2);
-        return '₹' . $formatted;
+        return $curr . $formatted;
     }
 
     public function getImageUrlAttribute(): ?string

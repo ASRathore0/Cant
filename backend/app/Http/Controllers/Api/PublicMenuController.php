@@ -45,6 +45,14 @@ class PublicMenuController extends Controller
             }
         }])->get();
 
+        if ($canteen) {
+            foreach ($categories as $cat) {
+                foreach ($cat->menuItems as $item) {
+                    $item->setRelation('canteen', $canteen);
+                }
+            }
+        }
+
         $settings = $canteen ? $canteen->toSettingsArray() : RestaurantSetting::getAllSettings();
 
         // Optional record QR scan if query parameter 'from_qr' is present
@@ -86,6 +94,7 @@ class PublicMenuController extends Controller
                     'primary_color' => $c->primary_color,
                     'accent_color' => $c->accent_color,
                     'bg_color' => $c->bg_color,
+                    'currency_symbol' => $c->currency_symbol ?? '₹',
                     'dietary_type' => $c->dietary_type,
                     'pure_veg_label' => $c->pure_veg_label,
                     'address' => $c->address,

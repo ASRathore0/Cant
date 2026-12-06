@@ -46,14 +46,21 @@ class Order extends Model
         'status_label',
     ];
 
+    public function getCurrencySymbol(): string
+    {
+        return $this->relationLoaded('canteen')
+            ? ($this->canteen?->currency_symbol ?? '₹')
+            : ($this->canteen_id ? (Canteen::where('id', $this->canteen_id)->value('currency_symbol') ?? '₹') : '₹');
+    }
+
     public function getFormattedTotalAttribute(): string
     {
-        return '₹' . number_format($this->total_amount, 2);
+        return $this->getCurrencySymbol() . number_format($this->total_amount, 2);
     }
 
     public function getFormattedSubtotalAttribute(): string
     {
-        return '₹' . number_format($this->subtotal, 2);
+        return $this->getCurrencySymbol() . number_format($this->subtotal, 2);
     }
 
     public function getStatusLabelAttribute(): string
