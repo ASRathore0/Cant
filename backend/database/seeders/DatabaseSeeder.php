@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
             KrishnaDhabaSeeder::class,
             ThreeBeansSeeder::class,
             OneLifeCafeSeeder::class,
+            SKCakeBakerySeeder::class,
+            NehaSweetsSeeder::class,
         ]);
     }
 }

@@ -19,6 +19,8 @@ on:
         type: choice
         options:
           - 'DatabaseSeeder'
+          - 'NehaSweetsSeeder'
+          - 'SKCakeBakerySeeder'
           - 'OneLifeCafeSeeder'
           - 'ThreeBeansSeeder'
           - 'KrishnaDhabaSeeder'
